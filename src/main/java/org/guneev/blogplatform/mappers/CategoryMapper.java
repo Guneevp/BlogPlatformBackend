@@ -2,6 +2,7 @@ package org.guneev.blogplatform.mappers;
 
 import org.guneev.blogplatform.domain.PostStatus;
 import org.guneev.blogplatform.domain.dtos.CategoryDto;
+import org.guneev.blogplatform.domain.dtos.CreateCategoryRequest;
 import org.guneev.blogplatform.domain.entities.Category;
 import org.guneev.blogplatform.domain.entities.Post;
 import org.mapstruct.Mapper;
@@ -16,6 +17,8 @@ public interface CategoryMapper {
 
     @Mapping(target = "postCount", source="posts", qualifiedByName = "calculatePostCount")
     CategoryDto toDto(Category category);
+
+    Category toEntity(CreateCategoryRequest createCategoryRequest);
 
     @Named("calculatePostCount")
     default long calculatePostCount(List<Post> posts) {
