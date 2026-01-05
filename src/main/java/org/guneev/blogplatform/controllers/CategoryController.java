@@ -25,7 +25,7 @@ public class CategoryController  {
 
     @GetMapping
     public ResponseEntity<List<CategoryDto>> listCategories() {
-        List<CategoryDto> categories = categoryService.listCategories().stream().map(category -> categoryMapper.toDto(category)).toList();
+        List<CategoryDto> categories = categoryService.listCategories().stream().map(categoryMapper::toDto).toList();
         return ResponseEntity.ok(categories);
     }
 
