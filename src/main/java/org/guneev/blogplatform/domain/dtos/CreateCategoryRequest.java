@@ -16,7 +16,7 @@ public class CreateCategoryRequest {
 
     @NotBlank(message = "Category name must be provided")
     @Size(min = 2, max = 50, message = "Category name must be between {min} and {max} characters")
-    @Pattern(regexp = "^[//w//s-]$", message = "Category name may only have letters, numbers, space, and hypens")
+    @Pattern(regexp = "^[\\w\\s-]+$", message = "Category name may only have letters, numbers, space, and hypens")
     private String name;
 
 
